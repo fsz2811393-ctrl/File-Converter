@@ -2,6 +2,10 @@
 
 使用繁體中文。依 [README.md](README.md) 開發 Android 文字轉 TXT 功能，新增格式前先確認。保留現有功能及使用者修改，避免無關改動與不必要的依賴。
 
+## 接手開發
+
+依 [README.md](README.md) 確認功能，對照 [preview.html](preview.html) 的手機版畫面，按 [PLAN.md](PLAN.md) 實作。保留 [原始 HTML](original/index.html) 供比對。變更介面時同步更新預覽與相關文件。
+
 ## 修改與編譯
 
 - 修改前檢查最新提交、相關檔案及自動化流程。提交後回讀變更，附提交連結、摘要及未驗證項目。
