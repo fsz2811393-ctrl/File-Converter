@@ -7,5 +7,4 @@
    **實作路徑**　`EditText.onTextContextMenuItem()` → `ClipboardManager.getPrimaryClip()` → 首批 `Editable.replace()` → `postOnAnimation()` 逐幀呼叫 `Editable.insert()`（暫定每批 4,096 個 UTF-16 單位，避開代理對邊界）
 
 3. **下載**　點一下即依 [檔名規則](README.md#匯出規格) 將全文存入系統「下載」資料夾，背景分段寫入 UTF-8 與檔頭 BOM。  
-   **Android 10 以上**　`MediaStore.Downloads` → `ContentResolver.insert()`（`RELATIVE_PATH = Environment.DIRECTORY_DOWNLOADS`）→ `openOutputStream()` → `OutputStreamWriter`  
-   **Android 6–9**　取得 `WRITE_EXTERNAL_STORAGE` 權限 → `Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)` → `FileOutputStream` → `OutputStreamWriter`
+   **實作路徑**　`MediaStore.Downloads` → `ContentResolver.insert()`（`RELATIVE_PATH = Environment.DIRECTORY_DOWNLOADS`）→ `openOutputStream()` → `OutputStreamWriter`

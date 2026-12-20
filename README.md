@@ -1,6 +1,6 @@
 # File Converter｜快存 TXT
 
-將 Android 剪貼簿中的長文存成 UTF-8 TXT。規格核對中，尚無 Android 原始碼或 APK，以下功能尚未實機驗證。
+將剪貼簿中的長文存成 UTF-8 TXT，支援 Android 10（API 29）以上版本。規格核對中，尚無 Android 原始碼或 APK，以下功能尚未實機驗證。
 
 ## 操作
 
