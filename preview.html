@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#f2f6ff">
+<title>快存 TXT · Android 介面預覽</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:grid;grid-template:100% / 100%;place-items:center;height:100vh;height:100dvh;background:#e4eaf4;color:#14213a;font-family:Roboto,Arial,"Noto Sans TC",sans-serif}
+main{display:flex;flex-direction:column;width:100%;height:100%;min-height:0;background:linear-gradient(#edf3ff,#f7f9fe 36%,#f1f5fc);padding:max(12px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));gap:16px}
+header,button,.status{display:flex;align-items:center}
+header{gap:11px;padding:9px 3px}
+h1{font-size:23px;margin:0;letter-spacing:-.6px}
+small{margin-left:auto;font-size:12px;letter-spacing:.6px;font-weight:600;color:#516787}
+textarea{flex:1;min-height:0;width:100%;padding:16px 18px;border:1px solid #d9e1ef;border-radius:19px;resize:none;outline:0;box-shadow:0 3px 8px #172a5005;color:#18253c;caret-color:#235ce4;font:17px/32px Roboto,Arial,"Noto Sans TC",sans-serif;background:white repeating-linear-gradient(transparent 0 31px,#edf1f7 31px 32px) local 0 16px;background-clip:padding-box;overflow-wrap:anywhere}
+textarea::placeholder{color:#748197}
+textarea:focus{border-color:#7098ff;box-shadow:0 0 0 2px #326ef218}
+button{justify-content:center;gap:9px;min-height:56px;padding:0;border:0;border-radius:28px;background:#225cdf;color:white;font:600 18px/1 system-ui;letter-spacing:1px;cursor:pointer;box-shadow:0 4px 10px #2054d51c}
+button:hover{background:#194fc9}
+button:active{transform:scale(.99)}
+button:focus-visible{outline:3px solid #82a5ff;outline-offset:3px}
+.status,.gesture{display:none}
+@media(min-width:600px) and (min-height:540px){
+ body{background:radial-gradient(ellipse at top,#f8faff,#dce5f3)}
+ main{width:396px;height:min(844px,94dvh);border:8px solid #151922;border-radius:44px;box-shadow:0 0 0 2px #535b68,0 26px 55px #22335430;padding:11px 18px 9px}
+ .status{display:flex;justify-content:space-between;margin:0 9px;font:600 14px Arial;position:relative}
+ .status:after{content:"";position:absolute;left:50%;top:2px;width:13px;height:13px;background:#171e29;border-radius:50%;transform:translateX(-50%)}
+ .gesture{display:block;margin:2px auto 0;background:#202633;width:112px;height:4px;border-radius:4px}
+}
+@media(max-height:460px){main{gap:8px;padding:8px 14px}header{padding:0}h1{font-size:19px}button{min-height:44px}}
+</style>
+<main>
+  <div class="status" aria-hidden="true">9:41
+    <svg width="59" height="16" viewBox="0 0 59 16" fill="currentColor"><path d="M0 4Q8-2 16 4L8 14Z M19 14L32 1V14Z"/><rect x="39" y="3" width="18" height="10" rx="2"/><path d="M58 6h1v4h-1z"/></svg>
+  </div>
+  <header>
+    <svg aria-hidden="true" width="36" height="38" viewBox="0 0 36 38" fill="none">
+      <rect x="2" y="6" width="24" height="30" rx="5" fill="#a8c5ff" transform="rotate(-8 14 21)"/>
+      <path fill="#225cdf" d="M12 1h13l9 9v19a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z"/>
+      <path fill="#91baff" d="M25 1v6a3 3 0 0 0 3 3h6Z"/>
+      <path stroke="white" stroke-linecap="round" stroke-width="2" d="M13 15h15m-15 5h15m-15 5h9"/>
+    </svg>
+    <h1>快存 TXT</h1><small>UTF-8 BOM</small>
+  </header>
+  <textarea aria-label="文字內容" placeholder="在這裡輸入或貼上文字…" spellcheck="false" autocomplete="off"></textarea>
+  <button type="button">
+    <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+    </svg>下載
+  </button>
+  <div class="gesture" aria-hidden="true"></div>
+</main>
+<script>
+const editor = document.querySelector('textarea');
+document.querySelector('button').addEventListener('click', () => {
+  const text = editor.value;
+  const first = text.trim().slice(0, 10).split('\n', 1)[0] || 'data';
+  const name = first.replace(/[\\/:*?"<>|]/g, '_').replace(/[\uD800-\uDBFF]$/, '');
+  const file = new Blob(['\uFEFF', text], {type:'text/plain;charset=utf-8'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'txt（UTF-8）' + name + '.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+});
+</script>
+</html>
