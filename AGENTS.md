@@ -6,6 +6,10 @@
 
 依 [README.md](README.md) 確認功能，對照 [preview.html](preview.html) 的手機版畫面，按 [PLAN.md](PLAN.md) 實作。保留 [原始 HTML](original/index.html) 供比對。變更介面時同步更新預覽與相關文件。
 
+## APK 簽署
+
+沿用私人倉庫 `fsz2811393-ctrl/private` 的 `File-Converter/QuickTXT-signing.p12`（別名 `txt`）與 `File-Converter/QuickTXT-password.txt`。僅在獲准簽署時讀取，勿將內容寫入本倉庫、日誌或對話。無法存取時請聯絡維護者，不要另建簽章金鑰。
+
 ## 修改與編譯
 
 - 修改前檢查最新提交、相關檔案及自動化流程。提交後回讀變更，附提交連結、摘要及未驗證項目。
