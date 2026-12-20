@@ -1,0 +1,1 @@
+data:text/html;charset=utf-8,<textarea id=t rows=12 style=width:100%></textarea><br><button onclick="a=document.createElement('a');n=(t.value.trim().split(/\r?\n/)[0]||%27data%27).replace(/[\\/:*?\x22<>|]/g,%27_%27).slice(0,10);a.href=%27data:text/plain;charset=utf-8,%EF%BB%BF%27+encodeURIComponent(t.value);a.download=%27txt（UTF-8）%27+n+%27.txt%27;a.click()">Save%20TXT</button>
