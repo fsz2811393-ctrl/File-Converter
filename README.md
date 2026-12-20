@@ -8,6 +8,8 @@
 
 ## 版本狀態
 
+[下載 QuickTXT-1.1.apk](https://github.com/fsz2811393-ctrl/File-Converter/raw/refs/heads/main/apk/QuickTXT-1.1.apk)（20,873 位元組）
+
 快存 TXT 1.1（[417b37a](https://github.com/fsz2811393-ctrl/File-Converter/commit/417b37a8c9266c203185de4f76bfa625683da373)）已用 Android SDK 工具直接編譯並簽署，簽章驗證通過。尚未驗證 Gradle 建置。
 
 1、16、64 MiB 文字處理測試已在 JVM 模擬環境通過。尚未實機驗證安裝、貼上效能與下載行為。詳見 [實作計畫](PLAN.md)。
