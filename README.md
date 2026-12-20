@@ -6,7 +6,11 @@
 
 下載 [preview.html](preview.html) 後用瀏覽器開啟，可試用文字編輯與下載。下載位置由瀏覽器決定。
 
-目前倉庫只有規格與 HTML 預覽，尚未加入 Android 原始碼。原生長文貼上、直接存檔及實機效能待依 [PLAN.md](PLAN.md) 實作與驗證。
+Android 原始碼已提交，尚未編譯或實機驗證。詳見 [實作計畫](PLAN.md)。
+
+## 開發環境
+
+使用 JDK 17、Gradle 8.9、Android SDK 35。根目錄是唯一的 Gradle 模組，未附 Gradle Wrapper。
 
 ## 操作
 

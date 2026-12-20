@@ -1,12 +1,12 @@
 # 快存 TXT 修正計畫
 
-下一步：建立 Android 原生專案（`minSdk 29`），先提交原始碼供核驗，依 [AGENTS.md](AGENTS.md) 等待編譯核准。
+原始碼待核驗（`minSdk 29`）。依 [AGENTS.md](AGENTS.md) 取得核准後才編譯。
 
 1. **編輯**　參照 [preview.html](preview.html) 手機版。標題下方的可編輯文字框填滿剩餘空間，底部保留「下載」按鈕。桌面預覽的手機外框、模擬狀態列和手勢條不納入 APK。  
-   **實作路徑**　`MainActivity.java` → `res/layout/activity_main.xml` → 標題列（`ImageView` ＋ `TextView`）→ 多行 `EditText` → `Button`
+   **實作路徑**　`MainActivity.java` → `LinearLayout` → 標題列（`ImageView` ＋ `TextView`）→ `LargeTextEditText` → `Button`
 
-2. **貼上**　將長文分批插入游標所在位置，若已選取文字，先替換選取內容。每批之間讓畫面更新，實測後再依耗時與掉幀情況調整批次大小。  
-   **實作路徑**　`EditText.onTextContextMenuItem()` → `ClipboardManager.getPrimaryClip()` → 首批 `Editable.replace()` → `postOnAnimation()` 逐幀呼叫 `Editable.insert()`（暫定每批 4,096 個 UTF-16 單位，避開代理對邊界）
+2. **貼上**　從文字選單貼上時，首批取代選取內容，其餘逐幀插入。輸入法直接送入的文字可能略過分批處理，兩種途徑需分開實測。  
+   **實作路徑**　`LargeTextEditText.onTextContextMenuItem()` → `ClipboardManager.getPrimaryClip()` → 首批 `Editable.replace()` → `postOnAnimation()` 逐幀呼叫 `Editable.insert()`（暫定每批 4,096 個 UTF-16 單位，避開代理對邊界）
 
-3. **下載**　點一下即依 [檔名規則](README.md#匯出規格) 將全文存入系統「下載」資料夾，背景分段寫入 UTF-8 與檔頭 BOM。  
-   **實作路徑**　`MediaStore.Downloads` → `ContentResolver.insert()`（`RELATIVE_PATH = Environment.DIRECTORY_DOWNLOADS`）→ `openOutputStream()` → `OutputStreamWriter`
+3. **下載**　點一下即依 [檔名規則](README.md#匯出規格) 將全文存入系統「下載」資料夾，寫入期間暫停編輯，背景分段寫入 UTF-8 與檔頭 BOM。  
+   **實作路徑**　`MediaStore.Downloads` → `ContentResolver.insert()`（`RELATIVE_PATH = Environment.DIRECTORY_DOWNLOADS`）→ `openOutputStream()` → `OutputStreamWriter` → 關閉串流後解除 `IS_PENDING`
