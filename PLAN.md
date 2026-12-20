@@ -1,6 +1,6 @@
 # 快存 TXT 修正計畫
 
-原始碼待核驗（`minSdk 29`）。依 [AGENTS.md](AGENTS.md) 取得核准後才編譯。
+建置與測試進度見 [README 的版本狀態](README.md#版本狀態)。後續編譯依 [AGENTS.md](AGENTS.md) 辦理。
 
 1. **編輯**　參照 [preview.html](preview.html) 手機版。標題下方的可編輯文字框填滿剩餘空間，底部保留「下載」按鈕。桌面預覽的手機外框、模擬狀態列和手勢條不納入 APK。  
    **實作路徑**　`MainActivity.java` → `LinearLayout` → 標題列（`ImageView` ＋ `TextView`）→ `LargeTextEditText` → `Button`
